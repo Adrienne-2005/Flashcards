@@ -1,6 +1,6 @@
 export default function HamburgerIcon() {
-    //BOILERPLATE FOR LOCAL HOST VALIDATION
-    var cards = 0; 
+    //BOILERPLATE FOR LOCAL STORAGE VALIDATION
+    var Cards = 0; 
 
     return (
         <div className="drawer drawer-end">
@@ -14,8 +14,8 @@ export default function HamburgerIcon() {
             <div className="drawer-side">
                 <label htmlFor="my-drawer-5" aria-label="close sidebar" className="drawer-overlay"></label>
                 <div className="bg-white min-h-full w-[65%] p-[10%] font-regular">
-                    {cards > 0 && <p className="">CARDS</p>}
-                    {!cards && <p className="text-[#acabab]">No card was created</p>}
+                    {Cards > 0 && <p className="">CARDS</p>}
+                    {!Cards && <p className="text-[#acabab] font-bold text-lg">No cards has been created</p>}
                 </div>
             </div>
         </div>

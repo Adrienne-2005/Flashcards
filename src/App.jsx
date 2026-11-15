@@ -1,5 +1,7 @@
 import { useEffect } from 'react';
-import HamburgerIcon from './components/ham-icon';
+import { NavLink } from "react-router";
+import HamburgerIcon from './components/drawer';
+import AppRoutes from './routes/AppRoutes';
 
 function App() {
   useEffect( function() {
@@ -24,24 +26,15 @@ function App() {
 
       <main className="m-[10vh_7%_0]">
         <section className="">
-          <div className="create w-full h-auto bg-[#D9D9D9] p-[3rem_0] m-[1.5rem_0]">
-            <div className="font-black text-center justify-center">
-              <p className="text-4xl">+</p>
-              <p className="">CREATE NEW</p>
+          <NavLink to="/CreateDeck" end>
+            <AppRoutes />
+            <div className="create w-full h-auto bg-[#D9D9D9] p-[3rem_0] m-[1.5rem_0]">
+              <div className="font-black text-center justify-center">
+                <p className="text-4xl">+</p>
+                <p className="">CREATE NEW</p>
+              </div>
             </div>
-          </div>
-
-          {/* 
-            BOILER PLATE WHEN CREATING A NEW CARD
-            Press cmd + / to instant remove or add the comment
-          */}
-          
-          {/* <div className="w-100% h-auto bg-[#D9D9D9] p-[3rem_0] m-[1.5rem_0]">
-            <div className="font-black text-center justify-center-safe">
-              <p className="text-4xl">+</p>
-              <p className="">CREATE NEW</p>
-            </div>
-          </div> */}
+          </NavLink>
         </section>
       </main>
     </>
