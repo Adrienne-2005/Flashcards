@@ -1,7 +1,7 @@
+import HamburgerIcon from "./components/drawer";
+import { NavLink } from "react-router-dom";
 import { useEffect } from 'react';
-import { NavLink } from "react-router";
-import HamburgerIcon from './components/drawer';
-import AppRoutes from './routes/AppRoutes';
+
 
 function App() {
   useEffect( function() {
@@ -24,10 +24,9 @@ function App() {
         </div>
       </nav>
 
-      <main className="m-[10vh_7%_0]">
+      <main className="m-[5rem_7%_0]">
         <section className="">
           <NavLink to="/CreateDeck" end>
-            <AppRoutes />
             <div className="create w-full h-auto bg-[#D9D9D9] p-[3rem_0] m-[1.5rem_0]">
               <div className="font-black text-center justify-center">
                 <p className="text-4xl">+</p>
@@ -38,7 +37,7 @@ function App() {
         </section>
       </main>
     </>
-  )
+  );
 }
 
-export default App
+export default App;

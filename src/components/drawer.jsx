@@ -15,7 +15,7 @@ export default function HamburgerIcon() {
                 <label htmlFor="my-drawer-5" aria-label="close sidebar" className="drawer-overlay"></label>
                 <div className="bg-white min-h-full w-[65%] p-[10%] font-regular">
                     {Cards > 0 && <p className="">CARDS</p>}
-                    {!Cards && <p className="text-[#acabab] font-bold text-lg">No cards has been created</p>}
+                    {!Cards && <p className="text-[#acabab] font-thin text-lg">No cards has been created</p>}
                 </div>
             </div>
         </div>
