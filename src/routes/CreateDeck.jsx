@@ -1,41 +1,30 @@
 import { NavLink } from "react-router-dom";
-import { useRef, useState, useEffect } from 'react';
+import { useState } from 'react';
+import { storeToDeckStorage } from "../utils/deckStorage";
+
+// import CreateBtn from '../components/CreateBtn'
 
 function CreateDeck() {
-    const titleInput = useRef("");
-    const descriptionInput = useRef("");
+    const [titleInput, setTitleInput] = useState("");
+    const [descriptionInput, setDescriptionInput] = useState("");
 
-    const [titleCount, setTitleCount] = useState(0);
-    const [descriptionCount, setDescriptionCount] = useState(0);
     const [error, setError] = useState("");
 
     const titleMax = 10;
     const descMax = 30;
 
-    useEffect(function() {
-        setTitleCount(titleInput.current.value.length);
-        setDescriptionCount(descriptionInput.current.value.length);
-    }, []);
-
     function Validation(event) {
         event.preventDefault();
-        const title = titleInput.current.value.trim();
-        const description = descriptionInput.current.value.trim();
 
-        if (title === "" || description === "") {
+        if (titleInput === "" || descriptionInput === "") {
             console.log("EMPTY STRING :: Empty title or description");
             setError("Title and description are required");
             return;
         };
 
         setError("");
-        console.log("TITLE :: ", title);
-        console.log("DESCRIPTION :: ", description);
-
-        titleInput.current.value = "";
-        descriptionInput.current.value = "";
-        setTitleCount(0);
-        setDescriptionCount(0);
+        console.log("TITLE :: ", titleInput);
+        console.log("DESCRIPTION :: ", descriptionInput);
     };
 
     return (
@@ -53,37 +42,21 @@ function CreateDeck() {
                     <div className="">
                         <p className="text-md font-bold">TITLE</p>
                         <input 
-                            className="text-sm"
-                            type="text" 
-                            placeholder="Enter title name..." 
-                            id="title" 
-                            ref={titleInput}
-                            maxLength={titleMax}
-                            onChange={function() {
-                                return setTitleCount(titleInput.current.value.length);
-                            }}
+                            className="text-sm"type="text" placeholder="Enter title name..." id="title" maxLength={titleMax}
+                            onChange={(e) => {setTitleInput(e.target.value)}}
                         />
-                        <p>{titleCount} / {titleMax}</p>
+                        <p>{titleInput.length} / {titleMax}</p>
 
                         <p className="text-md font-bold">DESCRIPTION</p>
-                        <input
-                            className="text-sm"
-                            type="text" 
-                            placeholder="Enter description..." 
-                            id="desc" 
-                            ref={descriptionInput}
-                            maxLength={descMax}
-                            onChange={function() {
-                                return setDescriptionCount(descriptionInput.current.value.length);
-                            }}
+                        <textarea
+                            className="text-sm resize-none h-32 overflow-hidden" type="text" placeholder="Enter description..." id="desc" maxLength={descMax}
+                            onChange={(e) => {setDescriptionInput(e.target.value)}}
                         />
-                        <p>{descriptionCount} / {descMax}</p>
+                        <p>{descriptionInput.length} / {descMax}</p>
                     </div>
 
                     <div>
-                        <button className="btn" id="create" type="submit">
-                            <p>Create</p>
-                        </button>
+                        <button className="btn" id="create" type="submit" onClick={() => storeToDeckStorage(titleInput, descriptionInput)}>Create</button>
                         {error && <p className="text-red-400">{error}</p>}
                     </div>
                 </form>

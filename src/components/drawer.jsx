@@ -1,6 +1,6 @@
 export default function HamburgerIcon() {
     //BOILERPLATE FOR LOCAL STORAGE VALIDATION
-    var Cards = 0; 
+    var Cards = 1; 
 
     return (
         <div className="drawer drawer-end">
