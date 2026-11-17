@@ -18,13 +18,6 @@ function App() {
 
   return (
     <>
-      {/* <nav className="bg-white top-0 left-0 fixed w-full">
-        <div className="grid grid-cols-2 items-center p-[5%] font-black text-xl">
-          <p>FLASHCARD.UI</p>
-          <HamburgerIcon />
-        </div>
-      </nav> */}
-
       <nav className="navbar bg-white shadow-sm top-0 left-0 fixed z-10">
         <div className="flex-none">
           <button className="btn btn-square btn-ghost">
@@ -34,7 +27,7 @@ function App() {
           </button>
         </div>
         <div className="flex-1">
-          <a className="btn btn-ghost text-xl">FLASHCARD.UI</a>
+          <a className="btn btn-ghost text-xl font-bold">FLASHCARD.UI</a>
         </div>
         <div className="flex-none">
           <HamburgerIcon />

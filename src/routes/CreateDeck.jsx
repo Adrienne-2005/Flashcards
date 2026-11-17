@@ -40,14 +40,14 @@ function CreateDeck() {
 
                 <form action="" onSubmit={Validation}>
                     <div className="">
-                        <p className="text-md font-bold">TITLE</p>
+                        <p className="text-md font-bold">COURSE CODE</p>
                         <input 
                             className="text-sm"type="text" placeholder="Enter title name..." id="title" maxLength={titleMax}
                             onChange={(e) => {setTitleInput(e.target.value)}}
                         />
                         <p>{titleInput.length} / {titleMax}</p>
 
-                        <p className="text-md font-bold">DESCRIPTION</p>
+                        <p className="text-md font-bold">COURSE SUBJECT</p>
                         <textarea
                             className="text-sm resize-none h-32 overflow-hidden" type="text" placeholder="Enter description..." id="desc" maxLength={descMax}
                             onChange={(e) => {setDescriptionInput(e.target.value)}}
