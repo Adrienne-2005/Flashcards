@@ -36,14 +36,14 @@ function App() {
       </nav>
       
       <main className="m-[5rem_7%] relative">
-        {/* <section id="CreateNewDeck" className="create card bg-[#eaeaea] cursor-pointer m-[1.5rem_0] relative w-full h-43 rounded-none">
+        <section id="CreateNewDeck" className="create card bg-base shadow-sm cursor-pointer m-[1.5rem_0] relative w-full h-30 rounded-none">
           <NavLink to="/CreateDeck" end>
-            <div className="card-body text-center py-[3.1rem] font-black self-center">
-              <p className="text-4xl">+</p>
+            <div className="card-body text-center py-[1.5rem] font-bold self-center min-h-0">
+              <p className="text-4xl"><i class="fa-regular fa-square-plus" /></p>
               <p className="text-base">CREATE NEW DECKS</p>
             </div>  
           </NavLink>
-        </section> */}
+        </section>
 
         <DeckTemplate />
       </main>

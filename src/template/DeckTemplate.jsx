@@ -11,18 +11,23 @@ function DeckMenu() {
 
             <ul className="dropdown dropdown-end menu w-44 rounded-box bg-base-100 shadow-sm" popover="auto" id="popover-1" style={{ positionAnchor: "--anchor-1" }}>
                 <li>
-                    <button type="button" className="font-medium my-1">
-                        <i className="fa-regular fa-pen-to-square" /> EDIT
+                    <button type="button" className="my-1">
+                        <i className="fa-regular fa-pen-to-square" /> Edit
                     </button>
                 </li>
                 <li>
-                    <button type="button" className="font-medium my-1">
-                        <i className="fa-regular fa-copy" /> COPY
+                    <button type="button" className="my-1">
+                        <i className="fa-regular fa-copy" /> Copy
                     </button>
                 </li>
                 <li>
-                    <button type="button" className="font-medium my-1">
-                        <i className="fa-regular fa-trash-can" /> DELETE
+                    <button type="button" className="my-1">
+                        <i class="fa-regular fa-share-from-square" /> Share
+                    </button>
+                </li>
+                <li>
+                    <button type="button" className="my-1">
+                        <i className="fa-regular fa-trash-can" /> Delete
                     </button>
                 </li>
             </ul>
@@ -41,7 +46,7 @@ function DeckTemplate() {
 
     return (
         <>
-            <section className="card bg-base shadow-sm w-full h-[171.19px] relative m-[1.5rem_0]">
+            <section className="card rounded-md bg-base shadow-sm w-full h-46.5 relative m-[1.5rem_0]">
                 <figure className="shrink-0">
                     <div className="w-full h-2.5" style={{backgroundColor: AssignedColor}}></div>
                 </figure>
@@ -52,7 +57,7 @@ function DeckTemplate() {
                     <div className="min-h-0">
                         <p className="leading-tight text-2xl font-bold line-clamp-1 pr-10">{deckCourseCode}</p>
                         <div className="px-2 mt-0.5">
-                            <p className="leading-relaxed text-base font-medium text-[#595959] line-clamp-1">{deckSubject}</p>
+                            <p className="leading-relaxed text-base font-normal text-[#595959] line-clamp-2">{deckSubject}</p>
                         </div>
                     </div>
 
@@ -64,11 +69,9 @@ function DeckTemplate() {
                                 <i className="fa-regular fa-note-sticky" /> {itemCards} cards
                             </p>
 
-                            <p className="text-right font-medium cursor-pointer" style={{color: AssignedColor}}>View Decks <i class="fa-solid fa-chevron-right" /></p>
+                            <p className="text-right font-medium cursor-pointer" style={{color: AssignedColor}}>View Cards <i class="fa-solid fa-chevron-right" /></p>
                         </div>
                     </div>
-                    
-                    
                 </div>
             </section>
         </>

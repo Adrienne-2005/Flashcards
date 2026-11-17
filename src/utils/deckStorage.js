@@ -1,5 +1,5 @@
-export function storeToDeckStorage(title, desc) {
-    localStorage.setItem('title', title);
-    localStorage.setItem('desc', desc);
+export function storeToDeckStorage(courseCode, courseSub) {
+    localStorage.setItem('CourseCode', courseCode);
+    localStorage.setItem('CourseSubject', courseSub);
     
 }
