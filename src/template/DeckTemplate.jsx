@@ -1,33 +1,74 @@
-function DeckTemplate() {
-    const Title = "DCIT 26"
-    const Desc = "application and developmentT"
+// ! FOR TEMPLATE PURPOSE ONLY
 
-    const deckTitle = Title.toUpperCase();
-    const deckDesc = Desc.toUpperCase();
+function DeckMenu() {
+    return (
+        <>
+            <button type="button" aria-label="More" className="btn btn-square btn-ghost btn-sm absolute top-3 right-3" popoverTarget="popover-1" style={{ anchorName: "--anchor-1" }}>
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" className="h-5 w-5 stroke-current">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M5 12h.01M12 12h.01M19 12h.01M6 12a1 1 0 11-2 0 1 1 0 012 0zm7 0a1 1 0 11-2 0 1 1 0 012 0zm7 0a1 1 0 11-2 0 1 1 0 012 0z" />
+                </svg>
+            </button>
+
+            <ul className="dropdown dropdown-end menu w-44 rounded-box bg-base-100 shadow-sm" popover="auto" id="popover-1" style={{ positionAnchor: "--anchor-1" }}>
+                <li>
+                    <button type="button" className="font-medium my-1">
+                        <i className="fa-regular fa-pen-to-square" /> EDIT
+                    </button>
+                </li>
+                <li>
+                    <button type="button" className="font-medium my-1">
+                        <i className="fa-regular fa-copy" /> COPY
+                    </button>
+                </li>
+                <li>
+                    <button type="button" className="font-medium my-1">
+                        <i className="fa-regular fa-trash-can" /> DELETE
+                    </button>
+                </li>
+            </ul>
+        </>
+    )
+}
+
+function DeckTemplate() {
+    const CourseCode = "DCIT 26";
+    const Subject = "Application and Development";
+    const AssignedColor = '#f87979';
+
+    const deckCourseCode = CourseCode.toUpperCase();
+    const deckSubject = Subject;
     const itemCards = 15;
 
     return (
         <>
-            <section className="card bg-[#EEEEEE] w-full cursor-pointer relative -z-20">
+            <section className="card bg-base shadow-sm w-full h-[171.19px] relative m-[1.5rem_0]">
                 <figure className="shrink-0">
-                    <div className="bg-[#F76060] w-full h-2.5"></div>
+                    <div className="w-full h-2.5" style={{backgroundColor: AssignedColor}}></div>
                 </figure>
 
-                <div className="card-body flex flex-col justify-between overflow-hidden relative">
-                    <div className="overflow-clip">
-                        <div className="grid grid-cols-2">
-                            <p className="text-2xl font-bold line-clamp-1">{deckTitle}</p>
-                            <svg aria-label="More" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" className="inline-block h-5 w-5 stroke-current text-end justify-end">
-                                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M5 12h.01M12 12h.01M19 12h.01M6 12a1 1 0 11-2 0 1 1 0 012 0zm7 0a1 1 0 11-2 0 1 1 0 012 0zm7 0a1 1 0 11-2 0 1 1 0 012 0z"/>
-                            </svg>
-                        </div>
+                <div className="card-body flex flex-col justify-between min-h-0 px-6 relative">
+                    <DeckMenu />
 
-                        <div className="px-1 mt-1">
-                            <p className="text-base font-bold text-[#838383] line-clamp-2">{deckDesc}</p>
+                    <div className="min-h-0">
+                        <p className="leading-tight text-2xl font-bold line-clamp-1 pr-10">{deckCourseCode}</p>
+                        <div className="px-2 mt-0.5">
+                            <p className="leading-relaxed text-base font-medium text-[#595959] line-clamp-1">{deckSubject}</p>
                         </div>
                     </div>
 
-                    <p className="text-md text-[#a3a3a3] font-bold text-end shrink-0">{itemCards} CARDS</p>
+                    <div className="shrink-0">
+                        <hr className="my-3 text-stone-200" />
+
+                        <div className="grid grid-cols-2">
+                            <p className="text-left text-sm font-medium text-[#545454]">
+                                <i className="fa-regular fa-note-sticky" /> {itemCards} cards
+                            </p>
+
+                            <p className="text-right font-medium cursor-pointer" style={{color: AssignedColor}}>View Decks <i class="fa-solid fa-chevron-right" /></p>
+                        </div>
+                    </div>
+                    
+                    
                 </div>
             </section>
         </>

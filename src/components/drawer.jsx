@@ -17,7 +17,7 @@ export default function HamburgerIcon() {
 
             <div className="drawer-side z-50">
                 <label htmlFor="my-drawer-5" aria-label="close sidebar" className="drawer-overlay"></label>
-                <div className="bg-white text-base-content min-h-full w-64 sm:w-80 p-6 font-normal">
+                <div className="bg-white text-[#444444] min-h-full w-64 sm:w-80 p-6 font-normal">
                     {Cards > 0 ? (<p className="font-bold">CARDS</p>) : (<p className="text-[#acabab] font-thin text-lg">No cards has been created</p>)}
                 </div>
             </div>

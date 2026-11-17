@@ -5,6 +5,7 @@ import { NavLink } from "react-router-dom";
 import { useEffect } from 'react';
 
 function App() {
+
   useEffect( function() {
     var createNew = document.getElementsByClassName("create")[0];
 
@@ -27,22 +28,22 @@ function App() {
           </button>
         </div>
         <div className="flex-1">
-          <a className="btn btn-ghost text-xl font-bold">FLASHCARD.UI</a>
+          <a className="btn btn-ghost text-xl font-bold text-[#414141]">FLASHCARD.UI</a>
         </div>
         <div className="flex-none">
           <HamburgerIcon />
         </div>
       </nav>
       
-      <main className="m-[5rem_7%_0]">
-        <section className="create card bg-[#D9D9D9] cursor-pointer p-[1rem_0] m-[1.5rem_0] relative -z-20">
+      <main className="m-[5rem_7%] relative">
+        {/* <section id="CreateNewDeck" className="create card bg-[#eaeaea] cursor-pointer m-[1.5rem_0] relative w-full h-43 rounded-none">
           <NavLink to="/CreateDeck" end>
-            <div className="card-body font-black text-center justify-center">
+            <div className="card-body text-center py-[3.1rem] font-black self-center">
               <p className="text-4xl">+</p>
-              <p className="">CREATE NEW</p>
+              <p className="text-base">CREATE NEW DECKS</p>
             </div>  
           </NavLink>
-        </section>
+        </section> */}
 
         <DeckTemplate />
       </main>
