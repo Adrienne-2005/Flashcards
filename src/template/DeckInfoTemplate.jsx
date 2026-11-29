@@ -4,6 +4,7 @@ import { NavLink } from "react-router-dom";
 import { SampleVariable } from "./DeckTemplate"
 import DeckMenu from "../components/DeckMenu";
 import CreateAndStart from "../components/CreateAndStart";
+import CollapseCard from "../components/CollapseCard";
 
 export default function DeckInfoTemplate() {
     const {AssignedColor, DeckCourseCode, Subject, ItemCards} = SampleVariable();
@@ -26,8 +27,8 @@ export default function DeckInfoTemplate() {
                 </NavLink>
             </nav>
 
-            <main className="container m-[0_auto] px-[7%] relative">
-                <section className="card rounded-md bg-base shadow-sm w-full h-46.5 relative">
+            <main className="container mx-auto px-[7%] relative">
+                <section className="card my-4 rounded-md bg-base shadow-sm w-full h-35 relative">
                     <figure className="shrink-0">
                         <div className="w-full h-2.5" style={{backgroundColor: AssignedColor}}></div>
                     </figure>
@@ -42,19 +43,21 @@ export default function DeckInfoTemplate() {
                             </div>
                         </div>
                     
-                        <div className="shrink-0">
-                            <hr className="my-3 text-stone-200" />
-
+                        {/* <div className="shrink-0">
                             <div className="grid">
                                 <p className="text-right text-sm font-medium text-[#545454]">
                                     <i className="fa-regular fa-note-sticky" /> {ItemCards} cards
                                 </p>
                             </div>
-                        </div>
+                        </div> */}
                     </div>
                 </section>
 
                 <CreateAndStart />
+
+                <h3 className=" my-4 text-xl font-semibold">{ItemCards} Cards</h3>
+
+                <CollapseCard />
             </main>
         </>
     )

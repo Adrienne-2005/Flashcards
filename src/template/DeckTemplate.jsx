@@ -36,12 +36,9 @@ function DeckTemplate() {
                         <hr className="my-3 text-stone-200" />
 
                         <div className="grid grid-cols-2">
-                            <p className="text-left text-sm font-medium text-[#545454]">
-                                <i className="fa-regular fa-note-sticky" /> {ItemCards} cards
-                            </p>
-
+                            <p className="text-left text-sm font-medium text-[#545454]">{ItemCards} cards</p>
                             <NavLink to="./DeckInfoTemplate" end>
-                                <p className="text-right font-medium cursor-pointer" style={{color: AssignedColor}}>View Cards <i class="fa-solid fa-chevron-right" /></p>
+                                <p className="text-right font-medium cursor-pointer" style={{color: AssignedColor}}>View Cards <i className="fa-solid fa-chevron-right" /></p>
                             </NavLink>
                         </div>
                     </div>

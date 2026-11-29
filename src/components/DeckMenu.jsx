@@ -20,7 +20,7 @@ export default function DeckMenu() {
                 </li>
                 <li>
                     <button type="button" className="my-1">
-                        <i class="fa-regular fa-share-from-square" /> Share
+                        <i className="fa-regular fa-share-from-square" /> Share
                     </button>
                 </li>
                 <li>

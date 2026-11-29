@@ -1,22 +1,28 @@
+import { NavLink } from "react-router-dom";
+
 const options = [
-    {text: 'CREATE', icon: 'fa-regular fa-square-plus'},
-    {text: 'START', icon: 'fa-regular fa-circle-play'}
+    {id: 'create',  text: 'CREATE', icon: 'fa-regular fa-square-plus'},
+    {id: 'start', text: 'START', icon: 'fa-regular fa-circle-play'}
 ];
 
 export default function CreateAndStart() {
     return (
-        <section className="grid grid-cols-2 my-1 gap-5">
-            {options.map(function(option) {
-                return(
-                    <div className="create card bg-base shadow-sm cursor-pointer m-[1.5rem_0] relative w-full h-30 rounded-none">
-                        <div className="card-body text-center py-6 font-bold self-center min-h-0">
-                            <p className="text-4xl"><i class={option.icon} /></p>
-                            <p className="text-base">{option.text}</p>
-                        </div>  
+        <section className="grid grid-cols-2 my-4 gap-5">
+            {options.map(function(options) {
+                return (
+                    <div key={options.id} className="card bg-base shadow-sm cursor-pointer relative w-full rounded-none">
+                        <div className="card-body text-center py-5 self-center min-h-0">
+                            <NavLink>
+                                <p className="text-3xl"><i className={options.icon} /></p>
+                            </NavLink>
+
+                            <NavLink>
+                                <p className="text-sm font-semibold">{options.text}</p>
+                            </NavLink>
+                        </div>
                     </div>
                 )
             })}
         </section>
-
     )
 }
