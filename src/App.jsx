@@ -35,10 +35,10 @@ function App() {
         </div>
       </nav>
       
-      <main className="m-[5rem_7%] relative">
+      <main className="container m-[5rem_auto] px-[7%] relative">
         <section id="CreateNewDeck" className="create card bg-base shadow-sm cursor-pointer m-[1.5rem_0] relative w-full h-30 rounded-none">
           <NavLink to="/CreateDeck" end>
-            <div className="card-body text-center py-[1.5rem] font-bold self-center min-h-0">
+            <div className="card-body text-center py-6 font-bold self-center min-h-0">
               <p className="text-4xl"><i class="fa-regular fa-square-plus" /></p>
               <p className="text-base">CREATE NEW DECKS</p>
             </div>  

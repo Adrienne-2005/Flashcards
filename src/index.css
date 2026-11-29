@@ -1,6 +1,7 @@
 @import url('https://googleapis.com');
 @import "@fontsource-variable/ibm-plex-sans";
 @import "tailwindcss";
+
 @plugin "daisyui" {
     themes: light --default;
 }
@@ -8,4 +9,10 @@
 @theme {
     --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
     --font-sans: "IBM Plex Sans Variable", sans-serif;
+}
+
+@plugin "tailwind-clamp" {
+  /* Default target width from 320px-2560px */
+    minSize: 20rem;
+    maxSize: 160rem;
 }
