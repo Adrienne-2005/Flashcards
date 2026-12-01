@@ -1,4 +1,5 @@
 // ! FOR TEMPLATE PURPOSE ONLY
+
 import { NavLink } from "react-router-dom";
 import DeckMenu from "../components/DeckMenu";
 
@@ -37,7 +38,7 @@ function DeckTemplate() {
 
                         <div className="grid grid-cols-2">
                             <p className="text-left text-sm font-medium text-[#545454]">{ItemCards} cards</p>
-                            <NavLink to="./DeckInfoTemplate" end>
+                            <NavLink to="./Deck_Info_Template" end>
                                 <p className="text-right font-medium cursor-pointer" style={{color: AssignedColor}}>View Cards <i className="fa-solid fa-chevron-right" /></p>
                             </NavLink>
                         </div>

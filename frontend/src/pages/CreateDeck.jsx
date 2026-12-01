@@ -53,7 +53,7 @@ function CreateDeck() {
                             <p className="text-xl font-bold py-1">COURSE CODE</p>
                             <input 
                                 className="w-full py-1 text-sm text-zinc-800 font-light focus:outline-none" type="text" placeholder="Enter your course code..." id="courseCode" maxLength={courseCodeMax}
-                                onChange={(e) => {setCourseCodeInput(e.target.value)}} autoComplete="off"
+                                onChange={function(e) {setCourseCodeInput(e.target.value)}} autoComplete="off"
                             />
                             <p className="text-right text-xs text-zinc-400">{courseCodeInput.length} / {courseCodeMax}</p>
                         </div>
@@ -68,7 +68,7 @@ function CreateDeck() {
                             <p className="py-1 text-xl font-bold">COURSE SUBJECT</p>
                             <input
                                 className="w-full py-1 text-sm text-zinc-800 font-light focus:outline-none" type="text" placeholder="Enter your course subject..." id="courseSub" maxLength={courseSubMax}
-                                onChange={(e) => {setCourseSubInput(e.target.value)}} autoComplete="off"
+                                onChange={function(e) {setCourseSubInput(e.target.value)}} autoComplete="off"
                             />
                             <p className="py-1 text-right text-xs text-zinc-400">{courseSubInput.length} / {courseSubMax}</p>
                         </div>
