@@ -7,6 +7,7 @@ import Register from "../pages/Register.jsx";
 import Login from "../pages/login.jsx";
 import ForgotPassword from "../pages/ForgotPassword.jsx";
 import ResetPassword from "../pages/ResetPassword.jsx";
+import Otp from "../pages/Otp.jsx";
 
 function AppRoutes() {
     return (
@@ -19,6 +20,7 @@ function AppRoutes() {
             <Route path="/Login" element={<Login />} />
             <Route path="/Forgot_Password" element={<ForgotPassword />} />
             <Route path="/Reset_Password" element={<ResetPassword />} />
+            <Route path="/Otp" element={<Otp />} />
         </Routes>
     );
 }

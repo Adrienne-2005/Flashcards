@@ -14,7 +14,7 @@ export default function ForgotPassword() {
         }
 
         console.log("SYSTEM :: Email verified!");
-        changePassword("/Reset_Password");
+        changePassword("/Otp");
     }
 
     return (

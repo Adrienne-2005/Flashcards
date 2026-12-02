@@ -29,7 +29,7 @@ export default function Register() {
             return
         }
 
-        console.log("NEW ACCOUNT CREATED");
+        console.log("SYSTEM :: New account created!");
         home("/");
     }
 

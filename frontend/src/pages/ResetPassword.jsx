@@ -15,7 +15,7 @@ export default function ResetPassword() {
             return
         }
 
-         if (PasswordInput !== ConfirmPassword) {
+        if (PasswordInput !== ConfirmPassword) {
             console.log("INVALID DATA :: Password must be same as previous entered!")
             return
         }
@@ -29,7 +29,7 @@ export default function ResetPassword() {
             <section className="container mx-auto justify-center">
                 <div className=" m-10">
                     <form action="" noValidate className="grid grid-cols-1 mx-5 gap-2" onSubmit={ChangePassword}>
-                        <label htmlFor="">Password</label>
+                        <label htmlFor="">New password</label>
                             <input type="password" name="" id="username" placeholder="Enter your username"
                             onChange={function(e) {setPasswordInput(e.target.value)}}/>
                         
