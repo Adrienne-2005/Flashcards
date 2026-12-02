@@ -4,9 +4,10 @@
   "description": "",
   "main": "index.js",
   "scripts": {
+    
     "test": "echo \"Error: no test specified\" && exit 1",
-    "server": "cd backend && npm start",
-    "client": "cd frontend && npx vite",
+    "server": "cd server && npm start",
+    "client": "cd client && npx vite",
     "dev": "concurrently \"npm run server\" \"npm run client\""
   },
   "repository": {
