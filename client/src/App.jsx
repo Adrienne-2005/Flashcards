@@ -28,7 +28,7 @@ function App() {
           </button>
         </div>
         <div className="flex-1">
-          <a className="btn btn-ghost text-xl font-bold text-[#414141]">FLASHCARD.UI</a>
+          <a className="btn btn-ghost text-xl font-bold text-[#414141]">KALLO</a>
         </div>
         <div className="flex-none">
           <HamburgerIcon />
