@@ -1,0 +1,220 @@
+code,name
+BAAnthro,Bachelor of Arts in Anthropology
+BAArtStudies,Bachelor of Arts in Art Studies
+BABroadcast,Bachelor of Arts in Broadcasting
+BAComm,Bachelor of Arts in Communication
+BACreativeWriting,Bachelor of Arts in Creative Writing
+BADevStudies,Bachelor of Arts in Development Studies
+BAEcon,Bachelor of Arts in Economics
+BAEnglish,Bachelor of Arts in English Language
+BAFil,Bachelor of Arts in Filipino
+BAFilm,Bachelor of Arts in Film
+BAGeog,Bachelor of Arts in Geography
+BAHist,Bachelor of Arts in History
+BAIntlStudies,Bachelor of Arts in International Studies
+BAJournalism,Bachelor of Arts in Journalism
+BALegalMgt,Bachelor of Arts in Legal Management
+BALing,Bachelor of Arts in Linguistics
+BALit,Bachelor of Arts in Literature
+BAPhilo,Bachelor of Arts in Philosophy
+BAPolSci,Bachelor of Arts in Political Science
+BAPsych,Bachelor of Arts in Psychology
+BARelStudies,Bachelor of Arts in Religious Studies
+BASoc,Bachelor of Arts in Sociology
+BASocSci,Bachelor of Arts in Social Science
+BATheater,Bachelor of Arts in Theater Arts
+BATheology,Bachelor of Arts in Theology
+BCAEd,Bachelor of Culture and Arts Education
+BECEd,Bachelor of Early Childhood Education
+BEEd,Bachelor of Elementary Education
+BEngTech,Bachelor of Engineering Technology
+BFA,Bachelor of Fine Arts
+BIndTech,Bachelor of Industrial Technology
+BLIS,Bachelor of Library and Information Science
+BMMA,Bachelor of Multimedia Arts
+BMusic,Bachelor of Music
+BPA,Bachelor of Public Administration
+BPEd,Bachelor of Physical Education
+BPerformArts,Bachelor of Performing Arts
+BSA,Bachelor of Science in Accountancy
+BSABE,Bachelor of Science in Agricultural and Biosystems Engineering
+BSAE,Bachelor of Science in Aeronautical Engineering
+BSAgBus,Bachelor of Science in Agribusiness
+BSAgEcon,Bachelor of Science in Agricultural Economics
+BSAgr,Bachelor of Science in Agriculture
+BSAgroforestry,Bachelor of Science in Agroforestry
+BSAgTech,Bachelor of Science in Agricultural Technology
+BSAI,Bachelor of Science in Artificial Intelligence
+BSAircraftMT,Bachelor of Science in Aircraft Maintenance Technology
+BSAirTrans,Bachelor of Science in Air Transportation
+BSAIS,Bachelor of Science in Accounting Information System
+BSAnimalSci,Bachelor of Science in Animal Science
+BSAppMath,Bachelor of Science in Applied Mathematics
+BSAppPhys,Bachelor of Science in Applied Physics
+BSArch,Bachelor of Science in Architecture
+BSAstro,Bachelor of Science in Astronomy
+BSAvionics,Bachelor of Science in Avionics Technology
+BSAvTech,Bachelor of Science in Aviation Technology
+BSBA,Bachelor of Science in Business Administration
+BSBio,Bachelor of Science in Biology
+BSBiochem,Bachelor of Science in Biochemistry
+BSBioE,Bachelor of Science in Biomedical Engineering
+BSBiotech,Bachelor of Science in Biotechnology
+BSCE,Bachelor of Science in Civil Engineering
+BSChE,Bachelor of Science in Chemical Engineering
+BSChem,Bachelor of Science in Chemistry
+BSCommDev,Bachelor of Science in Community Development
+BSCompEng,Bachelor of Science in Computer Engineering
+BSCoop,Bachelor of Science in Cooperative Management
+BSCrim,Bachelor of Science in Criminology
+BSCS,Bachelor of Science in Computer Science
+BSCulArts,Bachelor of Science in Culinary Arts
+BSCustoms,Bachelor of Science in Customs Administration
+BSCyberSec,Bachelor of Science in Cybersecurity
+BSDevCom,Bachelor of Science in Development Communication
+BSDS,Bachelor of Science in Data Science
+BSECE,Bachelor of Science in Electronics Engineering
+BSEcon,Bachelor of Science in Economics
+BSEd,Bachelor of Secondary Education
+BSEE,Bachelor of Science in Electrical Engineering
+BSEMC,Bachelor of Science in Entertainment and Multimedia Computing
+BSEntrep,Bachelor of Science in Entrepreneurship
+BSEnvE,Bachelor of Science in Environmental Engineering
+BSEnvSci,Bachelor of Science in Environmental Science
+BSESS,Bachelor of Science in Exercise and Sports Sciences
+BSFisheries,Bachelor of Science in Fisheries
+BSFoodSci,Bachelor of Science in Food Science
+BSFoodTech,Bachelor of Science in Food Technology
+BSForensicSci,Bachelor of Science in Forensic Science
+BSForestry,Bachelor of Science in Forestry
+BSGE,Bachelor of Science in Geodetic Engineering
+BSGeog,Bachelor of Science in Geography
+BSGeol,Bachelor of Science in Geology
+BSHM,Bachelor of Science in Hospitality Management
+BSIA,Bachelor of Science in Internal Auditing
+BSID,Bachelor of Science in Interior Design
+BSIE,Bachelor of Science in Industrial Engineering
+BSIndDes,Bachelor of Science in Industrial Design
+BSIndSec,Bachelor of Science in Industrial Security Management
+BSIndTech,Bachelor of Science in Industrial Technology
+BSInfoSci,Bachelor of Science in Information Science
+BSIS,Bachelor of Science in Information Systems
+BSIT,Bachelor of Science in Information Technology
+BSLA,Bachelor of Science in Landscape Architecture
+BSLegalMgt,Bachelor of Science in Legal Management
+BSMA,Bachelor of Science in Management Accounting
+BSMarE,Bachelor of Science in Marine Engineering
+BSMarineBio,Bachelor of Science in Marine Biology
+BSMarineSci,Bachelor of Science in Marine Science
+BSMarineTrans,Bachelor of Science in Marine Transportation
+BSMatE,Bachelor of Science in Materials Engineering
+BSMath,Bachelor of Science in Mathematics
+BSME,Bachelor of Science in Mechanical Engineering
+BSMedBio,Bachelor of Science in Medical Biology
+BSMet,Bachelor of Science in Meteorology
+BSMetE,Bachelor of Science in Metallurgical Engineering
+BSMgt,Bachelor of Science in Management
+BSMicrobio,Bachelor of Science in Microbiology
+BSMid,Bachelor of Science in Midwifery
+BSMinE,Bachelor of Science in Mining Engineering
+BSMLS,Bachelor of Science in Medical Laboratory Science
+BSMSE,Bachelor of Science in Mechatronics Engineering
+BSMT,Bachelor of Science in Medical Technology
+BSN,Bachelor of Science in Nursing
+BSND,Bachelor of Science in Nutrition and Dietetics
+BSNEd,Bachelor of Special Needs Education
+BSOA,Bachelor of Science in Office Administration
+BSOT,Bachelor of Science in Occupational Therapy
+BSPetE,Bachelor of Science in Petroleum Engineering
+BSPH,Bachelor of Science in Public Health
+BSPharm,Bachelor of Science in Pharmacy
+BSPhys,Bachelor of Science in Physics
+BSPsych,Bachelor of Science in Psychology
+BSPT,Bachelor of Science in Physical Therapy
+BSREM,Bachelor of Science in Real Estate Management
+BSRespT,Bachelor of Science in Respiratory Therapy
+BSRT,Bachelor of Science in Radiologic Technology
+BSSE,Bachelor of Science in Software Engineering
+BSSLP,Bachelor of Science in Speech-Language Pathology
+BSStat,Bachelor of Science in Statistics
+BSSW,Bachelor of Science in Social Work
+BSTM,Bachelor of Science in Tourism Management
+BSTravel,Bachelor of Science in Travel Management
+BTLEd,Bachelor of Technology and Livelihood Education
+BTVTEd,Bachelor of Technical-Vocational Teacher Education
+DBA,Doctor of Business Administration
+DIT,Doctor in Information Technology
+DMD,Doctor of Dental Medicine
+DPA,Doctor of Public Administration
+DrPH,Doctor of Public Health
+DTech,Doctor of Technology
+DVM,Doctor of Veterinary Medicine
+EdD,Doctor of Education
+JD,Juris Doctor
+LLM,Master of Laws
+MAComm,Master of Arts in Communication
+MAEcon,Master of Arts in Economics
+MAEd,Master of Arts in Education
+MAHist,Master of Arts in History
+MAN,Master of Arts in Nursing
+MAPhilo,Master of Arts in Philosophy
+MAPolSci,Master of Arts in Political Science
+MAPsych,Master of Arts in Psychology
+MArch,Master of Architecture
+MASoc,Master of Arts in Sociology
+MAT,Master of Arts in Teaching
+MBA,Master of Business Administration
+MD,Doctor of Medicine
+MDevMgt,Master in Development Management
+MEd,Master of Education
+MEng,Master of Engineering
+MFA,Master of Fine Arts
+MHM,Master in Hospitality Management
+MIT,Master in Information Technology
+MLIS,Master of Library and Information Science
+MM,Master of Management
+MPA,Master of Public Administration
+MPH,Master of Public Health
+MSAgr,Master of Science in Agriculture
+MSBio,Master of Science in Biology
+MSCE,Master of Science in Civil Engineering
+MSChE,Master of Science in Chemical Engineering
+MSChem,Master of Science in Chemistry
+MSCompEng,Master of Science in Computer Engineering
+MSCS,Master of Science in Computer Science
+MSDS,Master of Science in Data Science
+MSECE,Master of Science in Electronics Engineering
+MSEE,Master of Science in Electrical Engineering
+MSEnvSci,Master of Science in Environmental Science
+MSIE,Master of Science in Industrial Engineering
+MSIS,Master of Science in Information Systems
+MSIT,Master of Science in Information Technology
+MSMath,Master of Science in Mathematics
+MSME,Master of Science in Mechanical Engineering
+MSN,Master of Science in Nursing
+MSPhys,Master of Science in Physics
+MSPsych,Master of Science in Psychology
+MSStat,Master of Science in Statistics
+MSW,Master of Social Work
+MTM,Master in Tourism Management
+OD,Doctor of Optometry
+PhDAgr,Doctor of Philosophy in Agriculture
+PhDBA,Doctor of Philosophy in Business Administration
+PhDBio,Doctor of Philosophy in Biology
+PhDChem,Doctor of Philosophy in Chemistry
+PhDComm,Doctor of Philosophy in Communication
+PhDCS,Doctor of Philosophy in Computer Science
+PhDEcon,Doctor of Philosophy in Economics
+PhDEd,Doctor of Philosophy in Education
+PhDEng,Doctor of Philosophy in Engineering
+PhDEnvSci,Doctor of Philosophy in Environmental Science
+PhDHist,Doctor of Philosophy in History
+PhDIT,Doctor of Philosophy in Information Technology
+PhDMath,Doctor of Philosophy in Mathematics
+PhDMgt,Doctor of Philosophy in Management
+PhDNursing,Doctor of Philosophy in Nursing
+PhDPhys,Doctor of Philosophy in Physics
+PhDPolSci,Doctor of Philosophy in Political Science
+PhDPsych,Doctor of Philosophy in Psychology
+PhDSoc,Doctor of Philosophy in Sociology
+PhDStat,Doctor of Philosophy in Statistics

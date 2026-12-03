@@ -3,7 +3,6 @@ import cors from "cors";
 import 'dotenv/config';
 import pg from 'pg';
 
-
 const app = express();
 const PORT = 5001;
 const dbHost = process.env.DB_HOST;
@@ -21,17 +20,6 @@ pool.on('error', function(err) {
     console.error('SYSTEM ERROR :: Missing DATABASE_URL in server/.env', err);
 });
 
-async function DBConnect() {
-    try {
-        const res = await pool.query('SELECT current_user, current_database()');
-        // console.log('SYSTEM :: Database connected as runtime user', res.rows[0])
-        console.log(res);
-    } catch (err) {
-        console.error('SYSTEM ERROR :: Database connection failed:', err)
-        process.exit(1);
-    }
-}
-
 app.use(cors(corsOptions));
 app.use(express.json({limit: '10mb'}));
 
@@ -46,6 +34,17 @@ app.get("/api/health", function(req, res) {
         timestamp: new Date().toISOString()
     })
 })
+
+async function DBConnect() {
+    try {
+        const res = await pool.query('SELECT current_user, current_database()');
+        console.log('SYSTEM :: Database connected as runtime user', res.rows[0])
+        console.log(res);
+    } catch (err) {
+        console.error('SYSTEM ERROR :: Database connection failed:', err)
+        process.exit(1);
+    }
+}
 
 async function startServer() {
     await DBConnect();
