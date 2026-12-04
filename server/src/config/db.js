@@ -1,39 +1,34 @@
 import 'dotenv/config';
-import pg from 'pg';
+import knex from 'knex';
+import config from '../../knexfile.js'
 
-const { Pool } = pg;
+const environment = process.env.NODE_ENV ?? 'development';
+const dbConfig = config[environment];
 
-if(!process.env.RUNTIME_DATABASE_URL) {
-    throw new Error('SYSTEM ERROR :: RUNTIME_DATABASE_URL is missing in .env')
+if(!dbConfig) {
+    throw new Error(`SYSTEM ERROR :: No database configuration found for environment: ${environment}`)
 };
 
-const pool = new Pool({
-    connectionString: process.env.RUNTIME_DATABASE_URL,
-    max: 25,
-    idleTimeoutMillis: 30000,
-    connectionTimeoutMillis: 5000,
-});
-
-pool.on('error', function(err) {
-    console.error('SYSTEM ERROR :: Unexpected PostgreSQL pool error:', err)
-})
+const db = knex(dbConfig);
 
 export async function DBConnect() {
     try {
-        await pool.query('SELECT 1');
-        console.log('SYSTEM :: Database connected as runtime user', res.rows[0])
+        const result = await db.raw('SELECT current_user, current_database()');
+        console.log('SYSTEM :: Database connected as runtime user', result.rows[0]);
     } catch (err) {
-        console.error('SYSTEM ERROR :: Database connection failed:', err.message)
-        process.exit(1);
+        console.error('SYSTEM ERROR :: Database connection failed:', err.message);
+        throw err;
     }
 }
 
-export function query(text, params) {
-    return pool.query(text, params);
-} 
-
-export function getClient() {
-    return pool.connect();
+export async function DBDisconnect() {
+    try {
+        await db.destroy();
+        console.log('SYSTEM :: Database connection pool closed successfully');
+    } catch (err) {
+        console.error('SYSTEM ERROR :: Database disconnection failed:', err.message);
+        throw err;
+    }
 }
 
-export { pool };
+export { db };

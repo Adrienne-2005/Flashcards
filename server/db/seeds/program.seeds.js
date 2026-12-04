@@ -3,6 +3,7 @@ import { pool } from '../../src/config/db.js';
 async function getProgramsArrayMap(selectedProgramCodes) {
     if (!selectedProgramCodes.length) return {};
 
+    // I'M GONNA IMPORT KNEX.JS SOON FOR SHORTER QUERIES
     const query = `
         SELECT
             p.code AS program_code,
