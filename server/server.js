@@ -5,6 +5,7 @@ import { DBConnect, DBDisconnect } from './src/config/db.js';
 
 const app = express();
 const PORT = Number(process.env.SERVER_PORT ?? 5001);
+const SHUTDOWN_TIMEOUT_MS = 10000;
 
 let server = null;
 let isShuttingDown = false;
@@ -39,6 +40,12 @@ async function gracefulShutdown(signal) {
     isShuttingDown = true;
     console.log(`SYSTEM :: Received ${signal}. Graceful shutdown initiated.`)
 
+    const forceExitTimer = setTimeout(function() {
+        console.error(`SYSTEM ERROR :: Shutdown timed out after ${SHUTDOWN_TIMEOUT_MS}ms. Forcing exit.`);
+        process.exit(1);
+    }, SHUTDOWN_TIMEOUT_MS);
+    forceExitTimer.unref();
+
     if (server && server.listening) {
         try {
             await new Promise(function(resolve, reject) {
@@ -55,8 +62,18 @@ async function gracefulShutdown(signal) {
         } catch (err) {
             console.error('SYSTEM ERROR :: Error closing server:', err);
             process.exitCode = 1;
+
         }
     }
+
+    try {
+        await DBDisconnect();
+    } catch (err) {
+        console.error('SYSTEM ERROR :: Error closing database pool:', err.message);
+        process.exitCode = 1;
+    }
+
+    console.log(`SYSTEM :: Shutdown cleanup finished (exit code: ${process.exitCode ?? 0}).`);
 };
 
 async function startServer() {
@@ -73,15 +90,19 @@ async function startServer() {
             });
         });
 
+        process.on('SIGINT', gracefulShutdown);
+        process.on('SIGTERM', gracefulShutdown);
+
     } catch (err) {
-        console.error('SYSTEM ERROR :: Server startup failed:', err.message)
-        process.exitCode = 1
+        console.error('SYSTEM ERROR :: Server startup failed:', err.message);
+        process.exitCode = 1;
+
         try {
             await DBDisconnect();
-        } catch (cleanupErr){
-            console.error('SYSTEM ERROR :: Startup cleanup failed:', cleanupErr.message)
+        } catch (cleanupErr) {
+            console.error('SYSTEM ERROR :: Startup cleanup failed:', cleanupErr.message);
         }
-    }
-}
+    };
+};
 
 startServer();
