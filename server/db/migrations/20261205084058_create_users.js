@@ -20,8 +20,10 @@ export async function up(knex) {
 
         table.check('email_verified_at <= acc_created_at', [], 'users_email_verified_at_valid');
         table.check('acc_updated_at >= acc_created_at', [], 'users_updated_at_valid');
+
+        
     });
-    
+
     return knex.raw(`CREATE UNIQUE INDEX users_user_name_unique_ci ON users (LOWER(user_name))`);
 }
 

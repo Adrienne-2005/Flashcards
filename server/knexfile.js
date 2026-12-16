@@ -1,4 +1,3 @@
-// @type { Object.<string, import("knex").Knex.Config> }
 import 'dotenv/config';
 
 const databaseURL = process.env.DATABASE_URL;
