@@ -124,17 +124,12 @@ BEGIN
           THEN passed_tests := passed_tests + 1;
 
           RAISE NOTICE 'SQL TEST :: PASS | %.% | %',
-            target_table,
-            pk_record.constraint_name,
-            actual_sqlstate;
+            target_table, pk_record.constraint_name, actual_sqlstate;
 
           ELSE failed_tests := failed_tests + 1;
 
           RAISE NOTICE 'SQL TEST :: FAIL | %.% | % | %',
-            target_table,
-            pk_record.constraint_name,
-            actual_sqlstate,
-            actual_message;
+            target_table, pk_record.constraint_name, actual_sqlstate, actual_message;
 
           END IF;
 

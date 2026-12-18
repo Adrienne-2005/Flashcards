@@ -85,37 +85,30 @@ BEGIN
             AND actual_table = target_table
             AND actual_column = col_record.column_name
           THEN passed_tests := passed_tests + 1;
-
           RAISE NOTICE 'SQL TEST :: PASS | %.% | %',
-            target_table,
-            col_record.column_name,
-            actual_sqlstate;
+            target_table, col_record.column_name, actual_sqlstate;
 
           ELSE failed_tests := failed_tests + 1;
-
           RAISE NOTICE 'SQL TEST :: FAIL | %.% | % | %',
-            target_table,
-            col_record.column_name,
-            actual_sqlstate,
-            actual_message;
+            target_table, col_record.column_name, actual_sqlstate, actual_message;
 
           END IF;
 
         END;
-        END LOOP;
+      END LOOP;
 
-          RAISE NOTICE 'SQL TEST :: NOT NULL TEST SUMMARY';
-          RAISE NOTICE 'Total tests: %', total_tests;
-          RAISE NOTICE 'Passed tests: %', passed_tests;
-          RAISE NOTICE 'Failed tests: %', failed_tests;
+        RAISE NOTICE 'SQL TEST :: NOT NULL TEST SUMMARY';
+        RAISE NOTICE 'Total tests: %', total_tests;
+        RAISE NOTICE 'Passed tests: %', passed_tests;
+        RAISE NOTICE 'Failed tests: %', failed_tests;
 
-          IF total_tests = 30
-            AND passed_tests = 30
-            AND failed_tests = 0
-          THEN RAISE NOTICE 'SQL TEST :: OVERALL PASS';
-          ELSE RAISE NOTICE 'SQL TEST :: OVERALL FAIL';
+        IF total_tests = 30
+          AND passed_tests = 30
+          AND failed_tests = 0
+        THEN RAISE NOTICE 'SQL TEST :: OVERALL PASS';
+        ELSE RAISE NOTICE 'SQL TEST :: OVERALL FAIL';
 
-        END IF;
+      END IF;
 
-      END;
-      $$;
+    END;
+    $$;
