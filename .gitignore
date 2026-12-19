@@ -10,6 +10,7 @@ legacy-db-config/
 !.env.example
 server/db/check.sql
 server/db/records.sql
+server/db/archive/
 
 # CLIENT.DS_Store
 **/records.sql
