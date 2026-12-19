@@ -9,6 +9,7 @@ DECLARE
   expected_constraint TEXT;
   constraint_definition TEXT;
   isolated_test BOOLEAN;
+  test_ready BOOLEAN;
   expected_count CONSTANT INTEGER := 26;
   affected_rows BIGINT;
   total_tests INTEGER := 0;
@@ -31,9 +32,7 @@ BEGIN
         ('registration_tokens', 'id', '33333333-3333-4333-8333-333333333333'::UUID),
         ('password_reset_tokens', 'id', '55555555-5555-4555-8555-555555555555'::UUID),
         ('sessions', 'id', '66666666-6666-4666-8666-666666666666'::UUID)
-    ),
-
-    inventory(table_name, constraint_name, assignment) AS (
+    ), inventory(table_name, constraint_name, assignment) AS (
       VALUES
         ('users', 'users_email_acc_format', 'email_acc = ''invalidemail'''),
         ('users', 'users_email_acc_lowercase', 'email_acc = ''TEST@example.invalid'''),
@@ -69,7 +68,7 @@ BEGIN
 
     SELECT i.table_name, i.constraint_name, i.assignment, f.pk_column, f.record_id
     FROM inventory i
-    JOIN fixtures f USING (table_name)
+    LEFT JOIN fixtures f USING (table_name)
 
   LOOP
     total_tests := total_tests + 1;
@@ -78,18 +77,32 @@ BEGIN
     expected_schema := target_schema;
     expected_table := check_record.table_name;
     expected_constraint := check_record.constraint_name;
-    isolated_test := expected_constraint IN ('users_email_acc_no_whitespace','users_email_acc_not_empty');
+
+    isolated_test := expected_constraint IN (
+      'users_email_acc_no_whitespace',
+      'users_email_acc_not_empty'
+    );
+
+    test_ready := FALSE;
 
     BEGIN
+      IF target_pk IS NULL OR target_id IS NULL THEN
+        RAISE EXCEPTION
+          'SQL EXCEPTION :: Missing fixture mapping for %',
+          check_record.table_name;
+      END IF;
+
       IF isolated_test THEN
         SELECT pg_get_constraintdef(oid)
         INTO STRICT constraint_definition
         FROM pg_constraint
         WHERE conrelid = FORMAT('%I.%I', target_schema, expected_table)::REGCLASS
-          AND conname  = expected_constraint
-          AND contype  = 'c';
+          AND conname = expected_constraint
+          AND contype = 'c';
 
-        CREATE TEMP TABLE check_test_isolated (LIKE public.users) ON COMMIT DROP;
+        CREATE TEMP TABLE check_test_isolated (
+          LIKE public.users
+        ) ON COMMIT DROP;
 
         EXECUTE FORMAT(
           'INSERT INTO pg_temp.check_test_isolated SELECT * FROM %I.%I WHERE %I = $1',
@@ -99,7 +112,9 @@ BEGIN
         GET DIAGNOSTICS affected_rows = ROW_COUNT;
 
         IF affected_rows <> 1 THEN
-          RAISE EXCEPTION 'SQL EXCEPTION :: Expected one fixture, found %', affected_rows;
+          RAISE EXCEPTION
+            'SQL EXCEPTION :: Expected one fixture, found %',
+            affected_rows;
         END IF;
 
         EXECUTE FORMAT(
@@ -108,8 +123,10 @@ BEGIN
         );
 
         expected_schema := pg_my_temp_schema()::REGNAMESPACE::TEXT;
-        expected_table  := 'check_test_isolated';
+        expected_table := 'check_test_isolated';
       END IF;
+
+      test_ready := TRUE;
 
       EXECUTE FORMAT(
         'UPDATE %I.%I SET %s WHERE %I = $1',
@@ -132,8 +149,10 @@ BEGIN
         actual_constraint = CONSTRAINT_NAME,
         actual_message = MESSAGE_TEXT;
 
-      IF (actual_sqlstate, actual_schema, actual_table, actual_constraint)
-        IS NOT DISTINCT FROM ('23514', expected_schema, expected_table, expected_constraint)
+      IF test_ready
+        AND (actual_sqlstate, actual_schema, actual_table, actual_constraint)
+        IS NOT DISTINCT FROM
+        ('23514', expected_schema, expected_table, expected_constraint)
       THEN
         passed_tests := passed_tests + 1;
 
@@ -146,6 +165,7 @@ BEGIN
         RAISE NOTICE 'SQL TEST :: PASS | %.% | % | %',
           check_record.table_name, expected_constraint, actual_sqlstate,
           CASE WHEN isolated_test THEN 'ISOLATED' ELSE 'DIRECT' END;
+
       ELSE
         failed_tests := failed_tests + 1;
 
@@ -156,7 +176,10 @@ BEGIN
   END LOOP;
 
   IF total_tests IS DISTINCT FROM expected_count THEN
-    RAISE EXCEPTION 'SQL EXCEPTION :: Expected % CHECK tests, found %', expected_count, total_tests;
+    RAISE EXCEPTION
+      'SQL EXCEPTION :: Expected % CHECK tests, found %',
+      expected_count,
+      total_tests;
   END IF;
 
   RAISE NOTICE 'SQL TEST :: CHECK CONSTRAINT TEST SUMMARY';

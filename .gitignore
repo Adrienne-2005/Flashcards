@@ -11,4 +11,5 @@ legacy-db-config/
 server/db/check.sql
 server/db/records.sql
 
-# CLIENT
+# CLIENT.DS_Store
+**/records.sql
